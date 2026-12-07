@@ -1,0 +1,17 @@
+{
+  "name": "sunbow",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Sunbow visual themes, bespoke scene illustrations, telemetry energy rails, interactive pixel pets, and configurable FX layer for Codex desktop.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node ./sunbow.mjs start",
+    "daemon": "node ./sunbow.mjs daemon",
+    "preview": "node ./sunbow.mjs preview",
+    "check": "node --check ./sunbow.mjs ./lib/cdp.mjs ./lib/host.mjs ./lib/watcher.mjs ./lib/platform/index.mjs ./lib/platform/darwin.mjs ./renderer/runtime.mjs ./renderer/effects.mjs",
+    "build:macos": "./macos/build-app.sh"
+  }
+}

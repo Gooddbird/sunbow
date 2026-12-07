@@ -1,0 +1,9 @@
+.DS_Store
+*.app
+*.icns
+*.iconset/
+dist/
+build/
+node_modules/
+.arclight-build.*
+*.log
