@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "notes": "更名为 Sunbow，全新包豪斯几何日虹图标；新增 4 款圣诞/雪季主题与粒子、40 套独立主题场景插画与边角装饰、后台自动守护及紧凑输入框/非会话页显示修复。",
-  "downloadUrl": "",
+  "notes": "Sunbow v1.0.0：全新浅色控制窗口、主题矩阵、动态特效、像素桌宠与开机静默守护。",
+  "downloadUrl": "https://github.com/Gooddbird/sunbow/releases/download/v1.0.0/Sunbow.app.zip",
   "repoUrl": "https://github.com/Gooddbird/sunbow"
 }

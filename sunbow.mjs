@@ -9,12 +9,12 @@ const args = process.argv.slice(3);
 const seconds = args.length === 1 ? Number(args[0].match(/^--seconds=(\d+)$/)?.[1]) : 35;
 const preview = command === 'preview';
 const daemon = command === 'daemon';
-const usage = '用法  node arclight.mjs start | daemon | preview [--seconds=35]';
+const usage = '用法  node sunbow.mjs start | daemon | preview [--seconds=35]';
 
 if (command === '--help' || command === undefined) {
   console.log(usage);
 } else if (Number(process.versions.node.split('.')[0]) < 22) {
-  console.error('Arclight 需要 Node.js 22 或更新版本。');
+  console.error('Sunbow 需要 Node.js 22 或更新版本。');
   process.exitCode = 1;
 } else if ((!preview && !daemon && (command !== 'start' || args.length)) ||
     (daemon && args.length) ||
@@ -124,7 +124,7 @@ if (command === '--help' || command === undefined) {
       pending = await watchHost({
         host, ...endpoint, preview, signal: lifetime.signal,
         onMount(health) {
-          console.log(`Arclight 已挂载 · ${health.palette ?? '主题'}`);
+          console.log(`Sunbow 已挂载 · ${health.palette ?? '主题'}`);
           if (!mounted && preview) {
             clearTimeout(timer);
             timer = setTimeout(stop, seconds * 1000);
@@ -143,9 +143,9 @@ if (command === '--help' || command === undefined) {
       clearTimeout(timer);
     }
     if (!mounted && !lifetime.signal.aborted) throw new Error('退出前未找到可挂载的主窗口。');
-    if (!mounted && preview) throw new Error('预览结束前没有成功挂载 Arclight。');
-    if (pending) console.log('连接中断。页面恢复活动后，Arclight 的会话计时器会撤回效果。');
-    else console.log('Arclight 已撤回。');
+    if (!mounted && preview) throw new Error('预览结束前没有成功挂载 Sunbow。');
+    if (pending) console.log('连接中断。页面恢复活动后，Sunbow 的会话计时器会撤回效果。');
+    else console.log('Sunbow 已撤回。');
   } catch (error) {
     if (error.name !== 'AbortError') {
       console.error(error.message);

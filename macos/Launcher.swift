@@ -52,9 +52,9 @@ private final class CosmicBackdropView: NSView {
         let base = CGGradient(
             colorsSpace: cs,
             colors: [
-                NSColor(red: 0.06, green: 0.09, blue: 0.17, alpha: 1).cgColor,
-                NSColor(red: 0.04, green: 0.06, blue: 0.11, alpha: 1).cgColor,
-                NSColor(red: 0.08, green: 0.05, blue: 0.15, alpha: 1).cgColor,
+                NSColor(red: 0.985, green: 0.990, blue: 0.998, alpha: 1).cgColor,
+                NSColor(red: 0.955, green: 0.969, blue: 0.992, alpha: 1).cgColor,
+                NSColor(red: 0.996, green: 0.976, blue: 0.953, alpha: 1).cgColor,
             ] as CFArray,
             locations: [0, 0.55, 1]
         )!
@@ -68,8 +68,8 @@ private final class CosmicBackdropView: NSView {
         let cyanGlow = CGGradient(
             colorsSpace: cs,
             colors: [
-                NSColor(red: 0.0, green: 0.94, blue: 1.0, alpha: 0.18).cgColor,
-                NSColor(red: 0.0, green: 0.94, blue: 1.0, alpha: 0.0).cgColor,
+                NSColor(red: 0.22, green: 0.74, blue: 0.97, alpha: 0.14).cgColor,
+                NSColor(red: 0.22, green: 0.74, blue: 0.97, alpha: 0.0).cgColor,
             ] as CFArray,
             locations: [0, 1]
         )!
@@ -85,8 +85,8 @@ private final class CosmicBackdropView: NSView {
         let violetGlow = CGGradient(
             colorsSpace: cs,
             colors: [
-                NSColor(red: 0.62, green: 0.31, blue: 0.87, alpha: 0.18).cgColor,
-                NSColor(red: 0.62, green: 0.31, blue: 0.87, alpha: 0.0).cgColor,
+                NSColor(red: 0.98, green: 0.65, blue: 0.35, alpha: 0.12).cgColor,
+                NSColor(red: 0.98, green: 0.65, blue: 0.35, alpha: 0.0).cgColor,
             ] as CFArray,
             locations: [0, 1]
         )!
@@ -231,20 +231,24 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
         let box = NSBox()
         box.boxType = .custom
         box.borderWidth = 1
-        box.cornerRadius = 6
-        box.fillColor = tint.withAlphaComponent(0.14)
-        box.borderColor = tint.withAlphaComponent(0.32)
-        box.contentViewMargins = NSSize(width: 8, height: 3)
+        box.cornerRadius = 7
+        box.fillColor = tint.withAlphaComponent(0.11)
+        box.borderColor = tint.withAlphaComponent(0.24)
+        box.contentViewMargins = NSSize(width: 9, height: 4)
+        box.translatesAutoresizingMaskIntoConstraints = false
+        box.setContentHuggingPriority(.required, for: .horizontal)
+        box.setContentCompressionResistancePriority(.required, for: .vertical)
+        box.setContentCompressionResistancePriority(.required, for: .horizontal)
         let label = NSTextField(labelWithString: text)
-        label.font = .systemFont(ofSize: 11, weight: .medium)
-        label.textColor = tint.blended(withFraction: 0.35, of: .white) ?? tint
+        label.font = .systemFont(ofSize: 11, weight: .semibold)
+        label.textColor = tint.blended(withFraction: 0.30, of: .black) ?? tint
         box.contentView = label
         return box
     }
 
     private func configureWindow() {
         window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 468, height: 326),
+            contentRect: NSRect(x: 0, y: 0, width: 500, height: 392),
             styleMask: [.titled, .closable, .miniaturizable, .fullSizeContentView],
             backing: .buffered,
             defer: false
@@ -254,7 +258,7 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
         window.isReleasedWhenClosed = false
-        window.appearance = NSAppearance(named: .darkAqua)
+        window.appearance = NSAppearance(named: .aqua)
 
         let content = CosmicBackdropView()
         window.contentView = content
@@ -262,7 +266,7 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
         let column = NSStackView()
         column.orientation = .vertical
         column.alignment = .leading
-        column.spacing = 15
+        column.spacing = 14
         column.translatesAutoresizingMaskIntoConstraints = false
         content.addSubview(column)
 
@@ -270,27 +274,33 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
         let emblem = NSImageView(image: NSApp.applicationIconImage)
         emblem.imageScaling = .scaleProportionallyUpOrDown
         emblem.translatesAutoresizingMaskIntoConstraints = false
-        emblem.widthAnchor.constraint(equalToConstant: 46).isActive = true
-        emblem.heightAnchor.constraint(equalToConstant: 46).isActive = true
+        emblem.widthAnchor.constraint(equalToConstant: 50).isActive = true
+        emblem.heightAnchor.constraint(equalToConstant: 50).isActive = true
 
         let titleLabel = NSTextField(labelWithString: "Sunbow")
-        titleLabel.font = .systemFont(ofSize: 23, weight: .bold)
-        titleLabel.textColor = .white
+        titleLabel.font = .systemFont(ofSize: 22, weight: .bold)
+        titleLabel.textColor = NSColor(red: 0.10, green: 0.12, blue: 0.17, alpha: 1)
 
-        let subtitle = NSTextField(labelWithString: "几何日虹 · 主题场景 · 粒子与桌宠")
+        let versionPill = makePill("v\(currentVersion())", tint: NSColor(red: 0.96, green: 0.56, blue: 0.08, alpha: 1))
+        let titleRow = NSStackView(views: [titleLabel, versionPill])
+        titleRow.alignment = .centerY
+        titleRow.spacing = 8
+
+        let subtitle = NSTextField(labelWithString: "主题矩阵 · 氛围粒子 · 像素桌宠")
         subtitle.font = .systemFont(ofSize: 12, weight: .regular)
-        subtitle.textColor = NSColor(white: 1, alpha: 0.62)
+        subtitle.textColor = NSColor(red: 0.36, green: 0.41, blue: 0.49, alpha: 1)
 
-        let titleStack = NSStackView(views: [titleLabel, subtitle])
+        let titleStack = NSStackView(views: [titleRow, subtitle])
         titleStack.orientation = .vertical
         titleStack.alignment = .leading
-        titleStack.spacing = 3
+        titleStack.spacing = 4
 
         let heroSpacer = NSView()
         heroSpacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
         updateButton = makeButton("检查更新", action: #selector(updatePressed))
-        updateButton.controlSize = .small
+        updateButton.controlSize = .regular
         updateButton.font = .systemFont(ofSize: 12, weight: .medium)
+        updateButton.setContentCompressionResistancePriority(.required, for: .horizontal)
 
         let hero = NSStackView(views: [emblem, titleStack, heroSpacer, updateButton])
         hero.alignment = .centerY
@@ -300,21 +310,22 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
 
         // Feature tags row
         let pills = NSStackView(views: [
-            makePill("40 套深浅主题", tint: NSColor(red: 0.66, green: 0.55, blue: 0.98, alpha: 1)),
-            makePill("22 种氛围粒子", tint: NSColor(red: 0.22, green: 0.74, blue: 0.97, alpha: 1)),
-            makePill("7 只互动宠物", tint: NSColor(red: 0.96, green: 0.45, blue: 0.71, alpha: 1)),
+            makePill("深浅主题矩阵", tint: NSColor(red: 0.42, green: 0.36, blue: 0.88, alpha: 1)),
+            makePill("动态交互特效", tint: NSColor(red: 0.05, green: 0.54, blue: 0.84, alpha: 1)),
+            makePill("像素桌面宠物", tint: NSColor(red: 0.84, green: 0.28, blue: 0.55, alpha: 1)),
         ])
         pills.alignment = .centerY
         pills.spacing = 8
+        pills.setContentCompressionResistancePriority(.required, for: .vertical)
         column.addArrangedSubview(pills)
 
         // Telemetry status card
         let card = NSBox()
         card.boxType = .custom
         card.borderWidth = 1
-        card.cornerRadius = 12
-        card.fillColor = NSColor(white: 1, alpha: 0.06)
-        card.borderColor = NSColor(red: 0.56, green: 0.78, blue: 1.0, alpha: 0.18)
+        card.cornerRadius = 14
+        card.fillColor = NSColor.white.withAlphaComponent(0.92)
+        card.borderColor = NSColor(red: 0.84, green: 0.88, blue: 0.94, alpha: 1)
         card.contentViewMargins = .zero
 
         let cardContent = NSView()
@@ -329,11 +340,11 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
 
         statusTitle = NSTextField(labelWithString: "")
         statusTitle.font = .systemFont(ofSize: 13.5, weight: .semibold)
-        statusTitle.textColor = .white
+        statusTitle.textColor = NSColor(red: 0.11, green: 0.13, blue: 0.18, alpha: 1)
 
         statusBadge = NSTextField(labelWithString: "IDLE")
         statusBadge.font = .monospacedSystemFont(ofSize: 10.5, weight: .semibold)
-        statusBadge.textColor = NSColor(red: 0.49, green: 0.83, blue: 0.99, alpha: 0.9)
+        statusBadge.textColor = NSColor(red: 0.35, green: 0.42, blue: 0.52, alpha: 1)
         statusBadge.alignment = .right
 
         let cardTopSpacer = NSView()
@@ -345,26 +356,25 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
 
         statusDetail = NSTextField(wrappingLabelWithString: "")
         statusDetail.font = .systemFont(ofSize: 12)
-        statusDetail.textColor = NSColor(white: 1, alpha: 0.65)
+        statusDetail.textColor = NSColor(red: 0.38, green: 0.43, blue: 0.51, alpha: 1)
         statusDetail.maximumNumberOfLines = 2
 
         let cardStack = NSStackView(views: [cardTop, statusDetail])
         cardStack.orientation = .vertical
         cardStack.alignment = .leading
-        cardStack.spacing = 7
+        cardStack.spacing = 6
         cardStack.translatesAutoresizingMaskIntoConstraints = false
         cardContent.addSubview(cardStack)
         column.addArrangedSubview(card)
 
         // Auto-apply LaunchAgent checkbox
-        autoApplyCheckbox = NSButton(checkboxWithTitle: "随 Codex 自动应用（开机静默守护，直接打开 Codex 即生效）", target: self, action: #selector(autoApplyToggled))
+        autoApplyCheckbox = NSButton(checkboxWithTitle: "随 Codex 自动应用（开机静默守护）", target: self, action: #selector(autoApplyToggled))
         autoApplyCheckbox.font = .systemFont(ofSize: 12.5, weight: .medium)
-        autoApplyCheckbox.contentTintColor = .white
         if let cell = autoApplyCheckbox.cell as? NSButtonCell {
             let attr = NSAttributedString(
-                string: "随 Codex 自动应用（开机静默守护，直接打开 Codex 即生效）",
+                string: "随 Codex 自动应用（开机静默守护）",
                 attributes: [
-                    .foregroundColor: NSColor(white: 1, alpha: 0.88),
+                    .foregroundColor: NSColor(red: 0.13, green: 0.16, blue: 0.22, alpha: 1),
                     .font: NSFont.systemFont(ofSize: 12.5, weight: .medium),
                 ]
             )
@@ -373,9 +383,9 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
         column.addArrangedSubview(autoApplyCheckbox)
 
         // Hint line
-        let hint = NSTextField(wrappingLabelWithString: "开启上方开关后，只需安装一次，后续每次直接打开 Codex 都会自动生效；随时可点击「撤回效果」停用。")
+        let hint = NSTextField(wrappingLabelWithString: "点击「启动 Sunbow」或勾选上方开关，都会开启开机静默守护；之后直接打开 Codex 即可自动生效，随时可点击「撤回效果」停用。")
         hint.font = .systemFont(ofSize: 11.5)
-        hint.textColor = NSColor(white: 1, alpha: 0.48)
+        hint.textColor = NSColor(red: 0.46, green: 0.51, blue: 0.59, alpha: 1)
         hint.maximumNumberOfLines = 2
         column.addArrangedSubview(hint)
 
@@ -396,14 +406,14 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
         NSLayoutConstraint.activate([
             column.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 24),
             column.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -24),
-            column.topAnchor.constraint(equalTo: content.topAnchor, constant: 38),
-            column.bottomAnchor.constraint(lessThanOrEqualTo: content.bottomAnchor, constant: -20),
+            column.topAnchor.constraint(equalTo: content.topAnchor, constant: 40),
+            column.bottomAnchor.constraint(lessThanOrEqualTo: content.bottomAnchor, constant: -22),
             card.widthAnchor.constraint(equalTo: column.widthAnchor),
-            card.heightAnchor.constraint(greaterThanOrEqualToConstant: 80),
-            cardStack.leadingAnchor.constraint(equalTo: cardContent.leadingAnchor, constant: 14),
-            cardStack.trailingAnchor.constraint(equalTo: cardContent.trailingAnchor, constant: -14),
-            cardStack.topAnchor.constraint(equalTo: cardContent.topAnchor, constant: 13),
-            cardStack.bottomAnchor.constraint(lessThanOrEqualTo: cardContent.bottomAnchor, constant: -13),
+            card.heightAnchor.constraint(greaterThanOrEqualToConstant: 86),
+            cardStack.leadingAnchor.constraint(equalTo: cardContent.leadingAnchor, constant: 16),
+            cardStack.trailingAnchor.constraint(equalTo: cardContent.trailingAnchor, constant: -16),
+            cardStack.topAnchor.constraint(equalTo: cardContent.topAnchor, constant: 14),
+            cardStack.bottomAnchor.constraint(lessThanOrEqualTo: cardContent.bottomAnchor, constant: -14),
             cardTop.widthAnchor.constraint(equalTo: cardStack.widthAnchor),
             statusDetail.widthAnchor.constraint(equalTo: cardStack.widthAnchor),
             hint.widthAnchor.constraint(equalTo: column.widthAnchor),
@@ -412,9 +422,9 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
 
         setStatus(
             "待命状态",
-            "启动后，在 Codex 窗口右上角点击「Sunbow」打开外观与特效面板。",
+            "启动后，在 Codex 窗口右上角点击「Sunbow」即可打开外观与特效面板。",
             badge: "IDLE",
-            color: NSColor(white: 0.68, alpha: 1)
+            color: NSColor(red: 0.55, green: 0.60, blue: 0.68, alpha: 1)
         )
         window.center()
     }
@@ -425,7 +435,7 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
         button.controlSize = .large
         button.setContentHuggingPriority(.required, for: .horizontal)
         if primary {
-            button.bezelColor = NSColor(red: 0.34, green: 0.42, blue: 0.96, alpha: 1)
+            button.bezelColor = NSColor(red: 0.15, green: 0.39, blue: 0.92, alpha: 1)
         }
         return button
     }
@@ -444,11 +454,11 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
         statusDetail.stringValue = detail
         statusDetail.toolTip = detail
         statusBadge.stringValue = badge
-        statusBadge.textColor = color
+        statusBadge.textColor = color.blended(withFraction: 0.25, of: .black) ?? color
         statusDot.layer?.backgroundColor = color.cgColor
         statusDot.layer?.shadowColor = color.cgColor
-        statusDot.layer?.shadowOpacity = 0.85
-        statusDot.layer?.shadowRadius = 5
+        statusDot.layer?.shadowOpacity = 0.45
+        statusDot.layer?.shadowRadius = 4
         statusDot.layer?.shadowOffset = .zero
     }
 
@@ -685,19 +695,21 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
     }
 
     @objc private func startPressed() {
-        if autoApplyCheckbox.state == .on {
-            if enableDaemon() {
-                setStatus(
-                    "自动守护已启用",
-                    "后续每次打开 Codex 都会自动挂载 Sunbow；若 Codex 未打开，请直接打开 Codex。",
-                    badge: "AUTO",
-                    color: NSColor(red: 0.20, green: 0.83, blue: 0.60, alpha: 1)
-                )
-            }
-            updateButtons()
-            return
+        if let active = session, active.mode == .start {
+            stop(active)
         }
-        run(.start)
+        autoApplyCheckbox.state = .on
+        if enableDaemon() {
+            setStatus(
+                "自动守护已启用",
+                "已开启开机静默守护，现在或重启后直接打开 Codex 都会自动生效。",
+                badge: "AUTO",
+                color: NSColor(red: 0.20, green: 0.83, blue: 0.60, alpha: 1)
+            )
+        } else {
+            autoApplyCheckbox.state = .off
+        }
+        updateButtons()
     }
     @objc private func previewPressed() { run(.preview) }
 
@@ -794,7 +806,7 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
             "/usr/local/bin/node",
         ]
         guard let node = candidates.first(where: fileManager.isExecutableFile(atPath:)) else {
-            setStatus("找不到 Node.js", "Arclight 需要 Codex 自带的运行时或 Node.js 22 及以上版本。", badge: "ERR", color: .systemRed)
+            setStatus("找不到 Node.js", "Sunbow 需要 Codex 自带的运行时或 Node.js 22 及以上版本。", badge: "ERR", color: .systemRed)
             return nil
         }
         guard let root = Bundle.main.resourceURL?.appendingPathComponent("SunbowRuntime", isDirectory: true),
@@ -855,7 +867,7 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
             "/usr/local/bin/node",
         ]
         guard let node = candidates.first(where: fileManager.isExecutableFile(atPath:)) else {
-            setStatus("找不到 Node.js", "Arclight 需要 Codex 自带的运行时或 Node.js 22 及以上版本。", badge: "ERR", color: .systemRed)
+            setStatus("找不到 Node.js", "Sunbow 需要 Codex 自带的运行时或 Node.js 22 及以上版本。", badge: "ERR", color: .systemRed)
             return
         }
         guard let root = Bundle.main.resourceURL?.appendingPathComponent("SunbowRuntime", isDirectory: true),
@@ -894,7 +906,7 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
         } catch {
             next.output.fileHandleForReading.readabilityHandler = nil
             session = nil
-            setStatus("无法启动 Arclight", error.localizedDescription, badge: "ERR", color: .systemRed)
+            setStatus("无法启动 Sunbow", error.localizedDescription, badge: "ERR", color: .systemRed)
             updateButtons()
         }
     }
@@ -902,12 +914,12 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
     private func stop(_ active: RuntimeSession) {
         guard !active.stopping else { return }
         active.stopping = true
-        setStatus("正在撤回效果", "正在等待 Arclight 清理窗口样式与特效层…", badge: "STOP", color: .systemOrange)
+        setStatus("正在撤回效果", "正在等待 Sunbow 清理窗口样式与特效层…", badge: "STOP", color: .systemOrange)
         updateButtons()
         if active.process.isRunning { active.process.terminate() }
         DispatchQueue.main.asyncAfter(deadline: .now() + 15) { [weak self, weak active] in
             guard let self, let active, self.session === active, active.process.isRunning else { return }
-            self.setStatus("Arclight 仍在退出", "窗口样式正在恢复，完成后可以退出 Arclight。", badge: "WAIT", color: .systemOrange)
+            self.setStatus("Sunbow 仍在退出", "窗口样式正在恢复，完成后可以退出 Sunbow。", badge: "WAIT", color: .systemOrange)
             if self.quitting {
                 self.quitting = false
                 NSApp.reply(toApplicationShouldTerminate: false)
@@ -966,14 +978,14 @@ private final class ArclightLauncher: NSObject, NSApplicationDelegate {
 
         if status == 0 {
             setStatus(
-                active.mode == .preview ? "独立预览已结束" : "Arclight 已撤回",
+                active.mode == .preview ? "独立预览已结束" : "Sunbow 已撤回",
                 active.latestLine ?? "窗口样式已恢复。",
                 badge: "IDLE",
-                color: NSColor(white: 0.68, alpha: 1)
+                color: NSColor(red: 0.55, green: 0.60, blue: 0.68, alpha: 1)
             )
         } else {
             setStatus(
-                "Arclight 未能运行",
+                "Sunbow 未能运行",
                 active.latestLine ?? "启动进程已退出。",
                 badge: "ERR",
                 color: .systemRed

@@ -252,8 +252,12 @@ npm run preview
 
 ### 日常使用指南
 
-1. **无感后台守护**
-   启动 `Sunbow.app` 后可选择开启后台常驻守护（macOS `LaunchAgent`）。开启后每当你打开 Codex Desktop，Sunbow 会自动接管并在几秒内完成主题与桌宠加载。
+> [!IMPORTANT]
+> **强烈建议首次安装后点一次「启动 Sunbow」开启自动守护：**
+> 打开 `Sunbow.app` 并点击右下角 **「启动 Sunbow」** 后，会自动开启 **开机静默守护（LaunchAgent）**。之后你可以直接关闭 Sunbow 窗口——**无论重启电脑还是自己直接从桌面 / Dock 打开 Codex Desktop，Sunbow 都会在后台自动无感生效**，无需每次手动先开 Sunbow。如需停用，随时点击 **「撤回效果」** 即可。
+
+1. **开机静默守护与自动挂载**
+   点击 **「启动 Sunbow」** 或勾选 **「随 Codex 自动应用」** 后，系统会自动注册后台守护（`com.sunbow.codex.daemon`），每当你打开 Codex Desktop 时自动接管并加载主题与桌宠。
 2. **界面控制面板**
    挂载成功后，界面右上角会出现 Sunbow 悬浮入口：
    - **主题切换**：随时切换浅色 / 深色主题矩阵，并可独立开关场景插画与背景粒子。
